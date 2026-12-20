@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121916" media="(prefers-color-scheme: dark)" />
+  <title>Privacy Policy – LibSelf</title>
+  <meta name="description" content="Official Privacy Policy for LibSelf: Your Personal Library." />
+  <style>
+    :root {
+      --primary: #1E5648;
+      --primary-container: #D6EDE5;
+      --on-primary-container: #10372E;
+      --secondary: #8C5A3C;
+      --tertiary: #D4942A;
+      --bg: #FAF8F5;
+      --topbar-bg: rgba(250, 248, 245, 0.9);
+      --surface: #FFFFFF;
+      --surface-variant: #F2EEE7;
+      --text: #1D2421;
+      --text-muted: #555F5A;
+      --border: #E2DDD4;
+      --shadow: 0 2px 12px rgba(30, 86, 72, 0.06);
+      --radius: 16px;
+      --topbar-h: 56px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #7DD3B8;
+        --primary-container: #184439;
+        --on-primary-container: #D6EDE5;
+        --secondary: #E0A987;
+        --tertiary: #F0BE63;
+        --bg: #121916;
+        --topbar-bg: rgba(18, 25, 22, 0.9);
+        --surface: #1A231F;
+        --surface-variant: #232E29;
+        --text: #E9EDE9;
+        --text-muted: #AEB9B3;
+        --border: #2F3B35;
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    html[lang="en"] [data-lang="id"],
+    html[lang="id"] [data-lang="en"] {
+      display: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.66;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Sticky Mobile-First Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .topbar-inner {
+      max-width: 780px;
+      height: var(--topbar-h);
+      margin: 0 auto;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: -0.01em;
+      min-height: 40px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      min-width: 40px;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .lang-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .lang-btn.active {
+        color: #0D2922;
+      }
+    }
+
+    /* Reading Progress Line */
+    .progress-track {
+      height: 2px;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.08s linear;
+    }
+
+    /* Main Layout */
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(135deg, #10372E 0%, #1E5648 65%, #2A6A59 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 92% 15%, rgba(212, 148, 42, 0.24), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #F5CE7E;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 6vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 14.5px;
+      line-height: 1.55;
+      max-width: 600px;
+    }
+
+    /* Highlights Summary (Compact list on mobile, 3-col on tablet/desktop) */
+    .highlights {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+    }
+
+    .highlight-item + .highlight-item {
+      border-top: 1px solid var(--border);
+    }
+
+    .highlight-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .highlight-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .highlight-body {
+      min-width: 0;
+    }
+
+    .highlight-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+
+    .highlight-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Collapsible Table of Contents */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .toc summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      min-height: 52px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .toc summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .toc summary:active {
+      background: var(--surface-variant);
+    }
+
+    .toc-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toc-summary-left svg {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .toc-count {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .toc-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toc[open] .toc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .toc-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding: 6px 8px 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      text-decoration: none;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .toc-list a:hover,
+    .toc-list a:active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .toc-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Main Content Card */
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 16px;
+    }
+
+    .intro {
+      padding-bottom: 18px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .intro p + p {
+      margin-top: 10px;
+    }
+
+    /* Sections */
+    .policy-card section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: calc(var(--topbar-h) + 14px);
+    }
+
+    .policy-card section:last-of-type {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    h2 {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.38;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 7px;
+      margin-top: 1px;
+      border-radius: 8px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 14px 0 6px;
+    }
+
+    p {
+      color: var(--text);
+      margin-bottom: 10px;
+      overflow-wrap: break-word;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 12px 18px;
+    }
+
+    li {
+      margin-bottom: 7px;
+      color: var(--text);
+      padding-left: 2px;
+      overflow-wrap: break-word;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    .note-box {
+      background: var(--surface-variant);
+      border-left: 3px solid var(--tertiary);
+      padding: 11px 13px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 12px;
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      opacity: 0.82;
+    }
+
+    .contact-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      max-width: 100%;
+      word-break: break-all;
+      transition: opacity 0.15s ease;
+    }
+
+    .contact-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .contact-btn {
+        color: #0D2922;
+      }
+    }
+
+    .contact-note {
+      color: var(--on-primary-container);
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 6px 12px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    footer p + p {
+      margin-top: 4px;
+    }
+
+    /* Floating Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      right: 16px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 40;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:active {
+      transform: scale(0.95);
+    }
+
+    .back-to-top svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Tablet & Desktop Enhancements */
+    @media (min-width: 680px) {
+      body {
+        font-size: 16px;
+        line-height: 1.72;
+      }
+
+      .topbar-inner {
+        padding: 0 24px;
+      }
+
+      .page {
+        padding: 24px 24px 64px;
+        gap: 18px;
+      }
+
+      .hero {
+        padding: 36px 32px;
+      }
+
+      .hero-sub {
+        font-size: 15.5px;
+      }
+
+      .highlights {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .highlight-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        padding: 16px;
+        gap: 10px;
+      }
+
+      .highlight-item + .highlight-item {
+        border-top: 1px solid var(--border);
+      }
+
+      .toc-list {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 8px 12px 12px;
+        gap: 4px;
+      }
+
+      .policy-card {
+        padding: 32px 36px;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      .policy-card section {
+        padding: 24px 0;
+      }
+    }
+
+    @media print {
+      .topbar, .toc, .highlights, .back-to-top {
+        display: none !important;
+      }
+      .page {
+        padding: 0;
+      }
+      .hero {
+        background: none;
+        color: #000;
+        padding: 0 0 12px;
+        box-shadow: none;
+      }
+      .hero-kicker, .hero-sub {
+        color: #333;
+      }
+      .policy-card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="#top">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M8 7h8"/>
+            <path d="M8 11h6"/>
+          </svg>
+        </span>
+        <span>LibSelf</span>
+      </a>
+
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true" aria-label="Switch to English">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="id" aria-pressed="false" aria-label="Ganti ke Bahasa Indonesia">ID</button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="hero">
+      <div class="hero-inner">
+        <span class="hero-kicker">LibSelf: Your Personal Library</span>
+        <h1>
+          <span data-lang="en">Privacy Policy</span>
+          <span data-lang="id">Kebijakan Privasi</span>
+        </h1>
+        <p class="hero-sub">
+          <span data-lang="en">A clear overview of what data <strong>LibSelf</strong> processes, how it is stored, and your rights as a user.</span>
+          <span data-lang="id">Penjelasan transparan mengenai data yang diproses oleh <strong>LibSelf</strong>, cara penyimpanannya, serta hak Anda sebagai pengguna.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="highlights" id="highlights" aria-label="Privacy Summary">
+      <div class="highlight-item">
+        <div class="highlight-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <div class="highlight-body">
+          <div class="highlight-label">
+            <span data-lang="en">Local Storage</span>
+            <span data-lang="id">Penyimpanan Lokal</span>
+          </div>
+          <div class="highlight-desc">
+            <span data-lang="en">Books, reading logs, reviews, wishlist, and lending records stay on your device.</span>
+            <span data-lang="id">Koleksi buku, catatan baca, ulasan, wishlist, dan peminjaman tersimpan di perangkat Anda.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-item">
+        <div class="highlight-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+        </div>
+        <div class="highlight-body">
+          <div class="highlight-label">
+            <span data-lang="en">Optional Backup</span>
+            <span data-lang="id">Backup Opsional</span>
+          </div>
+          <div class="highlight-desc">
+            <span data-lang="en">Private Google Drive backups are only active if you choose to sign in.</span>
+            <span data-lang="id">Cadangan ke folder privat Google Drive hanya aktif jika Anda memilih untuk masuk.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-item">
+        <div class="highlight-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="highlight-body">
+          <div class="highlight-label">
+            <span data-lang="en">No Data Selling</span>
+            <span data-lang="id">Tanpa Jual Data</span>
+          </div>
+          <div class="highlight-desc">
+            <span data-lang="en">We do not store your library on our servers and never sell user data.</span>
+            <span data-lang="id">Kami tidak menyimpan data perpustakaan di server kami dan tidak menjual data pengguna.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <details class="toc" id="toc">
+      <summary>
+        <span class="toc-summary-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          <span data-lang="en">Table of Contents</span>
+          <span data-lang="id">Daftar Isi</span>
+          <span class="toc-count">17</span>
+        </span>
+        <svg class="toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </summary>
+      <ul class="toc-list">
+        <li><a href="#local-storage"><span class="toc-num">01</span><span data-lang="en">Local Storage</span><span data-lang="id">Penyimpanan Lokal</span></a></li>
+        <li><a href="#google-drive"><span class="toc-num">02</span><span data-lang="en">Google Drive Backup</span><span data-lang="id">Backup Google Drive</span></a></li>
+        <li><a href="#camera-gallery"><span class="toc-num">03</span><span data-lang="en">Camera, Barcode &amp; Gallery</span><span data-lang="id">Kamera, Barcode &amp; Galeri</span></a></li>
+        <li><a href="#analytics"><span class="toc-num">04</span><span data-lang="en">Firebase Analytics</span><span data-lang="id">Firebase Analytics</span></a></li>
+        <li><a href="#crashlytics"><span class="toc-num">05</span><span data-lang="en">Firebase Crashlytics</span><span data-lang="id">Firebase Crashlytics</span></a></li>
+        <li><a href="#remote-config"><span class="toc-num">06</span><span data-lang="en">Firebase Remote Config</span><span data-lang="id">Firebase Remote Config</span></a></li>
+        <li><a href="#ads"><span class="toc-num">07</span><span data-lang="en">Advertising (Google AdMob)</span><span data-lang="id">Iklan (Google AdMob)</span></a></li>
+        <li><a href="#feature-delivery"><span class="toc-num">08</span><span data-lang="en">Dynamic Features</span><span data-lang="id">Fitur Dinamis</span></a></li>
+        <li><a href="#notifications"><span class="toc-num">09</span><span data-lang="en">Notifications &amp; Sync</span><span data-lang="id">Notifikasi &amp; Sinkronisasi</span></a></li>
+        <li><a href="#not-collected"><span class="toc-num">10</span><span data-lang="en">Data Not Collected</span><span data-lang="id">Data Tidak Dikumpulkan</span></a></li>
+        <li><a href="#third-parties"><span class="toc-num">11</span><span data-lang="en">Third Parties</span><span data-lang="id">Pihak Ketiga</span></a></li>
+        <li><a href="#security"><span class="toc-num">12</span><span data-lang="en">Data Security</span><span data-lang="id">Keamanan Data</span></a></li>
+        <li><a href="#children"><span class="toc-num">13</span><span data-lang="en">Children's Privacy</span><span data-lang="id">Privasi Anak-Anak</span></a></li>
+        <li><a href="#user-rights"><span class="toc-num">14</span><span data-lang="en">Your Rights</span><span data-lang="id">Hak Pengguna</span></a></li>
+        <li><a href="#retention"><span class="toc-num">15</span><span data-lang="en">Data Retention</span><span data-lang="id">Retensi Data</span></a></li>
+        <li><a href="#changes"><span class="toc-num">16</span><span data-lang="en">Policy Changes</span><span data-lang="id">Perubahan Kebijakan</span></a></li>
+        <li><a href="#contact"><span class="toc-num">17</span><span data-lang="en">Contact Us</span><span data-lang="id">Hubungi Kami</span></a></li>
+      </ul>
+    </details>
+
+    <article class="policy-card">
+      <div class="intro">
+        <div data-lang="en">
+          <p>
+            Welcome to <strong>LibSelf: Your Personal Library</strong>. We respect your privacy and are committed to being transparent about how this application handles your information.
+          </p>
+          <p>
+            By using the LibSelf app, you agree to the practices described in this Privacy Policy. If you do not agree, please discontinue use of the app.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            Selamat datang di <strong>LibSelf: Your Personal Library</strong>. Kami menghormati privasi Anda dan berkomitmen untuk menjelaskan secara apa adanya bagaimana aplikasi ini menangani informasi Anda.
+          </p>
+          <p>
+            Dengan menggunakan aplikasi LibSelf, Anda menyetujui praktik yang dijelaskan dalam Kebijakan Privasi ini. Jika Anda tidak menyetujuinya, harap hentikan penggunaan aplikasi.
+          </p>
+        </div>
+      </div>
+
+      <section id="local-storage">
+        <h2>
+          <span class="sec-num">1</span>
+          <span data-lang="en">Data You Enter and Local Storage</span>
+          <span data-lang="id">Data yang Anda Masukkan dan Penyimpanan Lokal</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            LibSelf stores your personal library information locally on your device using private app storage and local preferences. Locally stored data includes:
+          </p>
+          <ul>
+            <li><strong>Personal Libraries</strong> (room or shelf names and library preferences)</li>
+            <li><strong>Book Collection</strong> (book details, ISBN, notes, and cover photos you add)</li>
+            <li><strong>Book Lending Records</strong> (borrower names, borrowed books, borrow dates, expected return dates, and return status)</li>
+            <li><strong>Wishlist</strong> (books you want to own or read)</li>
+            <li><strong>Reading Sessions &amp; Progress</strong></li>
+            <li><strong>Reviews, Ratings &amp; Review Card Preferences</strong> (including background images or visual elements you choose)</li>
+          </ul>
+          <p>
+            All of the data above remains on your device. If you uninstall the app without backing it up first, all local data will be permanently deleted from your device.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            LibSelf menyimpan informasi perpustakaan pribadi Anda secara lokal di ruang penyimpanan privat aplikasi dan preferensi lokal perangkat Anda. Data yang tersimpan secara lokal meliputi:
+          </p>
+          <ul>
+            <li><strong>Daftar Perpustakaan Pribadi</strong> (nama ruang/rak dan pengaturan perpustakaan)</li>
+            <li><strong>Koleksi Buku</strong> (detail buku, ISBN, catatan, serta foto sampul yang Anda tambahkan)</li>
+            <li><strong>Catatan Peminjaman Buku</strong> (nama peminjam, daftar buku yang dipinjam, tanggal pinjam, rencana kembali, dan status pengembalian)</li>
+            <li><strong>Daftar Keinginan (Wishlist)</strong> buku yang ingin Anda miliki atau baca</li>
+            <li><strong>Sesi &amp; Progres Membaca</strong></li>
+            <li><strong>Ulasan, Rating &amp; Preferensi Kartu Berbagi Ulasan</strong> (termasuk gambar latar atau elemen visual yang Anda pilih)</li>
+          </ul>
+          <p>
+            Seluruh data di atas berada sepenuhnya di perangkat Anda. Jika aplikasi dihapus (<em>uninstall</em>) tanpa mencadangkannya terlebih dahulu, seluruh data lokal tersebut akan ikut terhapus dari perangkat Anda.
+          </p>
+        </div>
+      </section>
+
+      <section id="google-drive">
+        <h2>
+          <span class="sec-num">2</span>
+          <span data-lang="en">Google Drive Backup &amp; Sync (Optional)</span>
+          <span data-lang="id">Fitur Backup &amp; Sinkronisasi ke Google Drive (Opsional)</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            LibSelf provides an optional backup and restore feature through Google Drive. This feature is only active if you choose to sign in with your Google account.
+          </p>
+          <h3>Google Sign-In</h3>
+          <p>
+            Account authentication is handled directly by <strong>Google Sign-In</strong>. We never see or store your Google account password on our servers.
+          </p>
+          <h3>Limited Access &amp; Uploaded Data</h3>
+          <ul>
+            <li>The app only requests access to its own hidden, app-specific folder in your Google Drive. LibSelf <strong>cannot</strong> read, view, or modify any other personal files in your Google Drive.</li>
+            <li>When a backup runs, the app packages a copy of your local library database, review card preferences, and app images into a single backup archive and uploads it over an encrypted HTTPS/TLS connection to that private folder in your own Google Drive account.</li>
+            <li>The app also reads your remaining Google Drive storage space solely to display available storage on the Backup screen.</li>
+            <li>If you enable automatic sync, the app schedules periodic background uploads based on the interval and network preferences (Wi-Fi or mobile data) you choose.</li>
+          </ul>
+          <p class="note-box">
+            Use of Google Sign-In and Google Drive is subject to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            LibSelf menyediakan fitur cadangan (backup) dan pemulihan data secara opsional melalui Google Drive. Fitur ini hanya aktif apabila Anda memilih untuk masuk (login) menggunakan akun Google Anda.
+          </p>
+          <h3>Proses Login Google</h3>
+          <p>
+            Autentikasi akun ditangani langsung oleh layanan <strong>Google Sign-In</strong>. Kami tidak pernah melihat atau menyimpan kata sandi akun Google Anda di server kami.
+          </p>
+          <h3>Akses Terbatas &amp; Data yang Diunggah</h3>
+          <ul>
+            <li>Aplikasi hanya meminta izin akses ke folder khusus data aplikasi yang tersembunyi di Google Drive Anda. LibSelf <strong>tidak dapat</strong> membaca, melihat, atau mengubah file pribadi lain di Google Drive Anda.</li>
+            <li>Saat backup berjalan, aplikasi mengemas salinan database lokal, preferensi desain ulasan, serta gambar lokal aplikasi ke dalam satu arsip cadangan dan mengunggahnya melalui koneksi terenkripsi HTTPS/TLS ke folder khusus aplikasi di akun Google Drive Anda sendiri.</li>
+            <li>Aplikasi juga membaca informasi sisa ruang penyimpanan Google Drive semata-mata untuk menampilkannya pada halaman Backup.</li>
+            <li>Jika Anda mengaktifkan sinkronisasi otomatis, aplikasi menjadwalkan proses unggah berkala di latar belakang sesuai interval dan preferensi jaringan (Wi-Fi/seluler) yang Anda atur.</li>
+          </ul>
+          <p class="note-box">
+            Penggunaan Google Sign-In dan Google Drive tunduk pada <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a>.
+          </p>
+        </div>
+      </section>
+
+      <section id="camera-gallery">
+        <h2>
+          <span class="sec-num">3</span>
+          <span data-lang="en">Camera, Barcode/ISBN Scanner, Gallery &amp; Review Sharing</span>
+          <span data-lang="id">Kamera, Pemindai Barcode/ISBN, Galeri &amp; Berbagi Ulasan</span>
+        </h2>
+        <div data-lang="en">
+          <h3>Camera Access</h3>
+          <p>
+            The app optionally requests camera permission for two purposes:
+          </p>
+          <ul>
+            <li><strong>Scanning Book Barcodes/ISBNs</strong> using <strong>Google ML Kit Barcode Scanning</strong>. Barcode scanning is processed locally on your device (<em>on-device</em>).</li>
+            <li><strong>Taking Book Cover Photos</strong> directly with your device's camera.</li>
+          </ul>
+          <p>
+            The camera is only active when you intentionally open the scanner or take a photo. We never record or upload camera feeds to developer servers.
+          </p>
+          <h3>Photo Gallery &amp; Sharing Review Cards</h3>
+          <ul>
+            <li>You can pick images from your device gallery through the system file picker to use as book covers or backgrounds in the Review Card Studio.</li>
+            <li>You can save created review cards to your device gallery or share them to other apps using the system share sheet, including sharing to <strong>Instagram Stories</strong>. The app only checks whether Instagram is installed on your device in order to display that share option and never accesses your Instagram account data.</li>
+          </ul>
+        </div>
+        <div data-lang="id">
+          <h3>Akses Kamera</h3>
+          <p>
+            Aplikasi meminta izin kamera secara opsional untuk dua keperluan:
+          </p>
+          <ul>
+            <li><strong>Memindai Barcode/ISBN Buku</strong> menggunakan <strong>Google ML Kit Barcode Scanning</strong>. Pemrosesan pemindaian barcode dilakukan secara lokal di perangkat (<em>on-device</em>).</li>
+            <li><strong>Mengambil Foto Sampul Buku</strong> langsung dari kamera perangkat Anda.</li>
+          </ul>
+          <p>
+            Kamera hanya aktif saat Anda secara sadar membuka pemindai atau mengambil foto. Kami tidak merekam atau mengunggah tangkapan kamera ke server pengembang.
+          </p>
+          <h3>Galeri Foto &amp; Berbagi Kartu Ulasan</h3>
+          <ul>
+            <li>Anda dapat memilih gambar dari galeri melalui pemilih berkas sistem untuk dijadikan sampul buku atau latar/gambar pada Studio Kartu Ulasan.</li>
+            <li>Anda dapat menyimpan kartu ulasan yang dibuat ke Galeri perangkat atau membagikannya ke aplikasi lain melalui mekanisme berbagi sistem, termasuk fitur bagikan ke <strong>Instagram Stories</strong>. Aplikasi hanya memeriksa apakah aplikasi Instagram terpasang di perangkat untuk menampilkan tombol berbagi tersebut, dan tidak mengakses data akun Instagram Anda.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="analytics">
+        <h2>
+          <span class="sec-num">4</span>
+          <span data-lang="en">Firebase Analytics</span>
+          <span data-lang="id">Firebase Analytics</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            We use <strong>Firebase Analytics</strong> (a Google service) to understand aggregate, anonymous app usage so we can improve the user experience. Data collected may include:
+          </p>
+          <ul>
+            <li>General feature interactions and session duration</li>
+            <li>Device model, operating system version, and language settings</li>
+            <li>Approximate country or region based on network (not GPS)</li>
+            <li>Anonymous app instance identifier</li>
+          </ul>
+          <p>
+            Firebase Analytics does not collect your book lists, reading notes, or personal reviews entered in the app. Learn more at <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy and Security</a>.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            Kami menggunakan <strong>Firebase Analytics</strong> (layanan Google) untuk memahami penggunaan aplikasi secara agregat dan anonim agar dapat meningkatkan pengalaman pengguna. Data yang dapat dikumpulkan meliputi:
+          </p>
+          <ul>
+            <li>Interaksi umum fitur dan durasi sesi penggunaan</li>
+            <li>Model perangkat, versi sistem operasi, dan pengaturan bahasa</li>
+            <li>Perkiraan negara/wilayah berdasarkan jaringan (bukan GPS)</li>
+            <li>Pengenal instans aplikasi anonim</li>
+          </ul>
+          <p>
+            Firebase Analytics tidak mengumpulkan isi daftar buku, catatan membaca, atau ulasan pribadi yang Anda ketik di dalam aplikasi. Informasi lebih lanjut: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Privasi dan Keamanan Firebase</a>.
+          </p>
+        </div>
+      </section>
+
+      <section id="crashlytics">
+        <h2>
+          <span class="sec-num">5</span>
+          <span data-lang="en">Firebase Crashlytics</span>
+          <span data-lang="id">Firebase Crashlytics</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            We use <strong>Firebase Crashlytics</strong> to detect and fix application errors and crashes. When a technical error occurs, a crash report is sent automatically containing:
+          </p>
+          <ul>
+            <li>Technical error trace (<em>stack trace</em>)</li>
+            <li>Device type, operating system version, and LibSelf app version</li>
+            <li>Time of the crash and device memory state at the time</li>
+          </ul>
+          <p>
+            Crash reports do not include your book collection or personal notes, and are used solely to maintain app stability.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            Kami menggunakan <strong>Firebase Crashlytics</strong> untuk mendeteksi dan memperbaiki kesalahan (<em>crash</em>) pada aplikasi. Ketika terjadi kesalahan teknis, laporan crash dikirim secara otomatis yang berisi:
+          </p>
+          <ul>
+            <li>Jejak kesalahan teknis (<em>stack trace</em>)</li>
+            <li>Jenis perangkat, versi sistem operasi, dan versi aplikasi LibSelf</li>
+            <li>Waktu terjadinya crash serta kondisi memori perangkat saat kejadian</li>
+          </ul>
+          <p>
+            Laporan crash tidak menyertakan koleksi buku maupun catatan pribadi Anda, dan hanya digunakan untuk menjaga stabilitas aplikasi.
+          </p>
+        </div>
+      </section>
+
+      <section id="remote-config">
+        <h2>
+          <span class="sec-num">6</span>
+          <span data-lang="en">Firebase Remote Config</span>
+          <span data-lang="id">Firebase Remote Config</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            We include <strong>Firebase Remote Config</strong> to adjust app configuration remotely without requiring a full app update. This service only fetches configuration parameters and does not transmit your personal library data.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            Kami menyertakan <strong>Firebase Remote Config</strong> untuk mendukung penyesuaian konfigurasi perilaku aplikasi dari jarak jauh tanpa mengharuskan pembaruan versi aplikasi. Layanan ini hanya mengambil parameter konfigurasi aplikasi dan tidak mengirimkan data perpustakaan pribadi Anda.
+          </p>
+        </div>
+      </section>
+
+      <section id="ads">
+        <h2>
+          <span class="sec-num">7</span>
+          <span data-lang="en">Advertising (Google AdMob)</span>
+          <span data-lang="id">Iklan (Google AdMob)</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            LibSelf displays advertisements (such as banner, interstitial, and native ads) through <strong>Google AdMob</strong> to support free development and maintenance of the app. To serve ads, AdMob may collect and use:
+          </p>
+          <ul>
+            <li>Advertising ID</li>
+            <li>Device information (model, operating system version, language, screen size)</li>
+            <li>Approximate location based on IP address or network (not GPS)</li>
+            <li>Ad interaction data (impressions and clicks)</li>
+          </ul>
+          <p>
+            In our app configuration, we restrict ad content ratings to general audiences. You can reset your advertising ID or limit ad personalization at any time via <strong>Device Settings &gt; Google &gt; Ads</strong>.
+          </p>
+          <p class="note-box">
+            Learn more about how Google manages advertising data in the <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Technologies Policy</a>.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            LibSelf menampilkan iklan (berupa iklan <em>banner</em>, <em>interstitial</em>, dan <em>native</em>) melalui <strong>Google AdMob</strong> untuk mendukung pengembangan dan pemeliharaan aplikasi secara gratis. Untuk menayangkan iklan, AdMob dapat mengumpulkan dan menggunakan:
+          </p>
+          <ul>
+            <li>ID Iklan (<em>Advertising ID</em>)</li>
+            <li>Informasi perangkat (model, versi sistem operasi, bahasa, ukuran layar)</li>
+            <li>Perkiraan lokasi berbasis alamat IP/jaringan (bukan GPS)</li>
+            <li>Data interaksi terhadap iklan (tayangan dan klik)</li>
+          </ul>
+          <p>
+            Dalam konfigurasi aplikasi, kami membatasi peringkat konten iklan maksimal pada kategori umum. Anda dapat mengatur ulang atau membatasi personalisasi iklan kapan saja melalui <strong>Setelan Perangkat &gt; Google &gt; Iklan</strong>.
+          </p>
+          <p class="note-box">
+            Pelajari lebih lanjut cara Google mengelola data iklan di <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Kebijakan Teknologi Iklan Google</a>.
+          </p>
+        </div>
+      </section>
+
+      <section id="feature-delivery">
+        <h2>
+          <span class="sec-num">8</span>
+          <span data-lang="en">Dynamic Feature Delivery (Google Play Feature Delivery)</span>
+          <span data-lang="id">Pengiriman Fitur Dinamis (Google Play Feature Delivery)</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            LibSelf uses <strong>Google Play Feature Delivery</strong> so certain optional feature modules (such as <em>Book Lending</em> and <em>Wishlist</em>) can be downloaded on demand via Google Play Store when you choose to use them. Module downloads are handled entirely by Google Play.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            LibSelf menggunakan <strong>Google Play Feature Delivery</strong> agar beberapa modul fitur tambahan (seperti fitur <em>Peminjaman Buku</em> dan <em>Wishlist</em>) dapat diunduh secara terpisah (<em>on-demand</em>) melalui Google Play Store saat Anda memilih untuk menggunakannya. Proses pengunduhan modul ini ditangani sepenuhnya oleh Google Play.
+          </p>
+        </div>
+      </section>
+
+      <section id="notifications">
+        <h2>
+          <span class="sec-num">9</span>
+          <span data-lang="en">Notifications and Background Services</span>
+          <span data-lang="id">Notifikasi dan Layanan Latar Belakang</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            With your permission, the app displays local notifications for:
+          </p>
+          <ul>
+            <li>Progress and completion status of manual backup or restore operations to/from Google Drive (using a background data sync service so the process does not get interrupted)</li>
+            <li>Alerts if a scheduled automatic sync fails (for example, if your sign-in session expires or your device is offline)</li>
+          </ul>
+          <p>
+            All notifications are generated locally on your device and can be disabled at any time through your device's notification settings.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            Dengan izin Anda, aplikasi menampilkan notifikasi lokal untuk:
+          </p>
+          <ul>
+            <li>Progres dan hasil proses backup atau pemulihan manual ke/dari Google Drive (menggunakan layanan sinkronisasi latar belakang agar proses tidak terhenti di tengah jalan)</li>
+            <li>Pemberitahuan apabila sinkronisasi otomatis terjadwal gagal (misalnya sesi login habis atau perangkat tidak terhubung ke internet)</li>
+          </ul>
+          <p>
+            Seluruh notifikasi ini dibuat secara lokal di perangkat Anda dan dapat dinonaktifkan kapan saja melalui pengaturan notifikasi perangkat.
+          </p>
+        </div>
+      </section>
+
+      <section id="not-collected">
+        <h2>
+          <span class="sec-num">10</span>
+          <span data-lang="en">Data We Do Not Collect</span>
+          <span data-lang="id">Data yang Tidak Kami Kumpulkan</span>
+        </h2>
+        <div data-lang="en">
+          <p>We explicitly state that LibSelf does <strong>not</strong>:</p>
+          <ul>
+            <li>Collect or store your book collection, reviews, reading notes, wishlist, or lending records on developer servers</li>
+            <li>Sell your personal data to any third party</li>
+            <li>Track your device's GPS location</li>
+            <li>Access your contacts, SMS messages, call logs, or any other files in your Google Drive outside the app's private folder</li>
+          </ul>
+        </div>
+        <div data-lang="id">
+          <p>Kami secara tegas menyatakan bahwa LibSelf <strong>tidak</strong>:</p>
+          <ul>
+            <li>Mengumpulkan atau menyimpan koleksi buku, ulasan, catatan baca, wishlist, maupun catatan peminjaman Anda di server pengembang</li>
+            <li>Menjual data pribadi Anda kepada pihak ketiga mana pun</li>
+            <li>Melacak lokasi GPS perangkat Anda</li>
+            <li>Mengakses daftar kontak, SMS, log panggilan, atau file lain di Google Drive Anda di luar folder privat aplikasi</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="third-parties">
+        <h2>
+          <span class="sec-num">11</span>
+          <span data-lang="en">Sharing Data with Third Parties</span>
+          <span data-lang="id">Berbagi Data dengan Pihak Ketiga</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            We do not sell user data. Technical or backup data is processed only through the following third-party services according to the features active in the app:
+          </p>
+          <ul>
+            <li><strong>Google LLC</strong> — Google AdMob, Firebase Analytics, Firebase Crashlytics, Firebase Remote Config, Google Sign-In, Google Drive (private app data folder), Google ML Kit (on-device barcode scanning), and Google Play Feature Delivery. Subject to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
+            <li><strong>Your Chosen Sharing Apps</strong> — Only when you explicitly choose to share a book review card (such as to Instagram Stories or another social media/messaging app you select).</li>
+          </ul>
+        </div>
+        <div data-lang="id">
+          <p>
+            Kami tidak menjual data pengguna. Data teknis atau data cadangan hanya diproses melalui layanan pihak ketiga berikut sesuai fungsi yang aktif di aplikasi:
+          </p>
+          <ul>
+            <li><strong>Google LLC</strong> — Google AdMob, Firebase Analytics, Firebase Crashlytics, Firebase Remote Config, Google Sign-In, Google Drive (folder privat aplikasi), Google ML Kit (pemindaian barcode di perangkat), dan Google Play Feature Delivery. Tunduk pada <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a>.</li>
+            <li><strong>Aplikasi Berbagi Pilihan Anda</strong> — Hanya ketika Anda secara eksplisit memilih untuk membagikan kartu ulasan buku (misalnya ke Instagram Stories atau aplikasi media sosial/pesan lain yang Anda pilih sendiri).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="security">
+        <h2>
+          <span class="sec-num">12</span>
+          <span data-lang="en">Data Security</span>
+          <span data-lang="id">Keamanan Data</span>
+        </h2>
+        <div data-lang="en">
+          <p>We apply reasonable measures to protect your data:</p>
+          <ul>
+            <li>Library data is stored locally in the app's private storage protected by the operating system's app isolation security model.</li>
+            <li>Network communication with Google services (including uploading and downloading Google Drive backups) uses HTTPS/TLS encryption.</li>
+            <li>Google Drive backups are stored in a private app-specific folder accessible only through your own Google account authentication.</li>
+          </ul>
+          <p>
+            However, no method of electronic storage or transmission is 100% risk-free. We recommend enabling a screen lock (PIN, password, or biometrics) on your device for added protection.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>Kami menerapkan langkah-langkah yang wajar untuk melindungi data Anda:</p>
+          <ul>
+            <li>Data perpustakaan disimpan secara lokal di ruang penyimpanan privat aplikasi yang dilindungi oleh mekanisme keamanan isolasi sistem operasi.</li>
+            <li>Komunikasi jaringan dengan layanan Google (termasuk unggah/unduh backup Google Drive) menggunakan enkripsi HTTPS/TLS.</li>
+            <li>Cadangan di Google Drive disimpan dalam folder privat khusus aplikasi yang hanya dapat diakses melalui autentikasi akun Google Anda sendiri.</li>
+          </ul>
+          <p>
+            Meski demikian, tidak ada metode penyimpanan atau transmisi elektronik yang 100% bebas risiko. Kami menyarankan Anda mengaktifkan kunci layar (PIN, kata sandi, atau biometrik) di perangkat Anda untuk perlindungan tambahan.
+          </p>
+        </div>
+      </section>
+
+      <section id="children">
+        <h2>
+          <span class="sec-num">13</span>
+          <span data-lang="en">Children's Privacy</span>
+          <span data-lang="id">Privasi Anak-Anak</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            LibSelf is intended for general audiences aged 13 and older (or the minimum applicable age in your jurisdiction). We do not knowingly collect personal information from children below that age. If you become aware that a child has provided personal information through our support channels, please contact us so we can promptly address it.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            LibSelf ditujukan untuk pengguna umum berusia 13 tahun ke atas (atau batas usia minimum yang berlaku di wilayah Anda). Kami tidak secara sengaja mengumpulkan informasi pribadi dari anak-anak di bawah usia tersebut. Jika Anda mengetahui adanya anak di bawah umur yang memberikan informasi pribadi melalui layanan dukungan kami, silakan hubungi kami agar kami dapat segera menindaklanjutinya.
+          </p>
+        </div>
+      </section>
+
+      <section id="user-rights">
+        <h2>
+          <span class="sec-num">14</span>
+          <span data-lang="en">Your Rights as a User</span>
+          <span data-lang="id">Hak Anda sebagai Pengguna</span>
+        </h2>
+        <div data-lang="en">
+          <p>As a LibSelf user, you remain in full control of your data:</p>
+          <ul>
+            <li><strong>Access &amp; Edit</strong> — All libraries, books, reading notes, reviews, wishlists, and lending records can be viewed and edited directly inside the app.</li>
+            <li><strong>Delete Local Data</strong> — You can delete individual items inside the app, clear app data via your device settings, or uninstall the app to remove all local data.</li>
+            <li><strong>Revoke Google Drive Access</strong> — You can sign out from the Backup menu in the app or revoke LibSelf's access at any time via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
+            <li><strong>Limit Ads &amp; Analytics</strong> — You can opt out of ad personalization through the Google settings on your device.</li>
+          </ul>
+        </div>
+        <div data-lang="id">
+          <p>Sebagai pengguna LibSelf, Anda memiliki kendali penuh atas data Anda:</p>
+          <ul>
+            <li><strong>Mengakses &amp; Mengubah</strong> — Seluruh data perpustakaan, buku, catatan baca, ulasan, wishlist, dan peminjaman dapat dilihat dan diubah langsung di dalam aplikasi.</li>
+            <li><strong>Menghapus Data Lokal</strong> — Anda dapat menghapus data satuan di aplikasi, menghapus data aplikasi melalui pengaturan perangkat, atau mencopot pemasangan (<em>uninstall</em>) aplikasi untuk menghapus seluruh data lokal.</li>
+            <li><strong>Mencabut Akses Google Drive</strong> — Anda dapat keluar (<em>sign out</em>) dari menu Backup di aplikasi atau mencabut izin akses LibSelf kapan saja melalui <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
+            <li><strong>Membatasi Iklan &amp; Analitik</strong> — Anda dapat menonaktifkan personalisasi iklan melalui pengaturan Google di perangkat Anda.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="retention">
+        <h2>
+          <span class="sec-num">15</span>
+          <span data-lang="en">Data Retention</span>
+          <span data-lang="id">Retensi Data</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            Local data remains on your device for as long as the app is installed or until you delete it. Backup files on Google Drive remain in your Google Drive account under your Google account's storage policies and can be deleted by you at any time. Anonymous diagnostic and analytics data processed by Firebase services is retained in accordance with standard Firebase retention policies.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            Data lokal tersimpan di perangkat Anda selama aplikasi terpasang atau hingga Anda menghapusnya. File backup pada Google Drive tersimpan di akun Google Drive Anda sesuai kebijakan penyimpanan akun Google Anda dan dapat Anda hapus kapan saja. Data diagnostik dan analitik anonim yang diproses oleh layanan Firebase disimpan mengikuti kebijakan retensi standar Firebase.
+          </p>
+        </div>
+      </section>
+
+      <section id="changes">
+        <h2>
+          <span class="sec-num">16</span>
+          <span data-lang="en">Changes to This Privacy Policy</span>
+          <span data-lang="id">Perubahan Kebijakan Privasi</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            We may update this Privacy Policy from time to time if new features are added or if third-party services used by the app change. Any updates will be published directly on this page. Continued use of the app after updates take effect constitutes your acceptance of the revised policy.
+          </p>
+        </div>
+        <div data-lang="id">
+          <p>
+            Kami dapat memperbarui Kebijakan Privasi ini sewaktu-waktu apabila terdapat penambahan fitur atau perubahan layanan pihak ketiga yang digunakan aplikasi. Setiap pembaruan akan dipublikasikan langsung pada halaman ini. Penggunaan aplikasi secara berkelanjutan setelah pembaruan berlaku dianggap sebagai persetujuan Anda terhadap kebijakan yang diperbarui.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>
+          <span class="sec-num">17</span>
+          <span data-lang="en">Contact Us</span>
+          <span data-lang="id">Hubungi Kami</span>
+        </h2>
+        <div data-lang="en">
+          <p>
+            If you have any questions, feedback, or requests regarding privacy and data in the LibSelf app, please contact us via email:
+          </p>
+          <div class="contact-box">
+            <a class="contact-btn" href="mailto:najib.develop@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>najib.develop@gmail.com</span>
+            </a>
+            <p class="contact-note">We aim to respond to your inquiry within 7 business days.</p>
+          </div>
+        </div>
+        <div data-lang="id">
+          <p>
+            Jika Anda memiliki pertanyaan, masukan, atau permintaan terkait privasi dan data pada aplikasi LibSelf, silakan hubungi kami melalui email:
+          </p>
+          <div class="contact-box">
+            <a class="contact-btn" href="mailto:najib.develop@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>najib.develop@gmail.com</span>
+            </a>
+            <p class="contact-note">Kami akan berusaha merespons pertanyaan Anda dalam waktu 7 hari kerja.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <footer>
+      <p>
+        <span data-lang="en">&copy; 2026 LibSelf: Your Personal Library. All rights reserved.</span>
+        <span data-lang="id">&copy; 2026 LibSelf: Your Personal Library. Seluruh hak cipta dilindungi.</span>
+      </p>
+      <p>
+        <span data-lang="en">This Privacy Policy applies to the LibSelf application.</span>
+        <span data-lang="id">Kebijakan Privasi ini berlaku untuk aplikasi LibSelf.</span>
+      </p>
+    </footer>
+  </main>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "libself_privacy_lang";
+      var META = {
+        en: {
+          title: "Privacy Policy – LibSelf",
+          description: "Official Privacy Policy for LibSelf: Your Personal Library.",
+          highlightsLabel: "Privacy Summary",
+          backToTopLabel: "Back to top"
+        },
+        id: {
+          title: "Kebijakan Privasi – LibSelf",
+          description: "Kebijakan Privasi resmi aplikasi LibSelf: Your Personal Library.",
+          highlightsLabel: "Ringkasan Privasi",
+          backToTopLabel: "Kembali ke atas"
+        }
+      };
+
+      var buttons = document.querySelectorAll("[data-set-lang]");
+      var metaDesc = document.querySelector('meta[name="description"]');
+      var highlights = document.getElementById("highlights");
+      var toc = document.getElementById("toc");
+      var progressBar = document.getElementById("progressBar");
+      var backToTop = document.getElementById("backToTop");
+
+      function applyLang(lang, save) {
+        var resolved = lang === "id" ? "id" : "en";
+        document.documentElement.lang = resolved;
+        document.title = META[resolved].title;
+        if (metaDesc) metaDesc.setAttribute("content", META[resolved].description);
+        if (highlights) highlights.setAttribute("aria-label", META[resolved].highlightsLabel);
+        if (backToTop) backToTop.setAttribute("aria-label", META[resolved].backToTopLabel);
+
+        buttons.forEach(function (btn) {
+          var isActive = btn.getAttribute("data-set-lang") === resolved;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+
+        if (save) {
+          try {
+            localStorage.setItem(STORAGE_KEY, resolved);
+          } catch (e) {}
+        }
+      }
+
+      var initialLang = "en";
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get("lang");
+        if (urlLang === "en" || urlLang === "id") {
+          initialLang = urlLang;
+        } else {
+          var savedLang = localStorage.getItem(STORAGE_KEY);
+          if (savedLang === "en" || savedLang === "id") {
+            initialLang = savedLang;
+          }
+        }
+      } catch (e) {}
+
+      applyLang(initialLang, false);
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-set-lang"), true);
+        });
+      });
+
+      if (toc) {
+        toc.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            toc.removeAttribute("open");
+          });
+        });
+      }
+
+      if (backToTop) {
+        backToTop.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      var ticking = false;
+      function updateScrollUI() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (backToTop) backToTop.classList.toggle("visible", scrollTop > 360);
+        ticking = false;
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScrollUI);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateScrollUI();
+    })();
+  </script>
+
+</body>
+</html>
